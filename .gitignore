@@ -1,0 +1,14 @@
+.DS_Store
+
+# Local archives
+*.zip
+
+# Exported datasets
+*.csv
+*.xlsx
+exports/
+export/
+temp/
+tmp/
+*.tmp
+*.temp

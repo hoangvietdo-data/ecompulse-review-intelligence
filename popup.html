@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+  <head>
+      <meta charset=utf-8>
+      <title>EcomPulse — E-commerce Review Intelligence</title>
+      <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+      <link rel="stylesheet" type="text/css" href="css/handsontable.full.min.css">
+      <link rel="stylesheet" type="text/css" href="popup.css">
+  </head>
+  <body>
+	  <div id="wait">
+          <h1 id="waitHeader">Vui lòng đợi...</h1>
+          <div id="noResponseErr" class="alert alert-danger"></div>
+          <img src="loading.gif" id="loadingVisual"/>
+      </div>
+      <div id="content">
+          <div class="col-xs-12 dashboard-control-bar">
+              <div class="control-group control-primary">
+              <button type="button" class="btn btn-info btn-block" id='refresh' data-i18n="refresh">Làm mới</button>
+              <button type="button" class="btn btn-default btn-block" id='changeDataSource' data-i18n="changeDataSource">Đổi nguồn dữ liệu</button>
+              <button type="button" class="btn btn-primary btn-block" id='mapPagination' data-i18n="mapPagination">Chọn luồng trang tiếp theo</button>
+
+
+              <button type="button" class="btn btn-primary btn-block" id='startCollection' data-i18n="startCollection">Bắt đầu phân tích</button>
+              <button type="button" class="btn btn-default btn-block" id='stopCollection' data-i18n="stopCollection">Dừng phiên phân tích</button>
+              </div>
+
+              <div class="control-group control-settings">
+	              <div id="autoLoadMoreElement" class="setting-row">
+	                  <input type="checkbox" id="autoLoadMore">
+		                  <label for="autoLoadMore" id="autoLoadMoreLabel" data-i18n="autoLoadMore">Tự động tải thêm</label>
+	              </div>
+
+	              <div id="shopeeCommentScopingElement" class="setting-row">
+	                  <input type="checkbox" id="enableShopeeCommentScoping">
+		                  <label for="enableShopeeCommentScoping" id="enableShopeeCommentScopingLabel" data-i18n="shopeeCommentScope">Chế độ review Shopee</label>
+	              </div>
+
+              <form class="btn-block">
+                  <div class="input-group btn-block">
+	                      <span class="input-group-addon" data-i18n="minDelay">Nhịp thu thập</span>
+                      <input id='collectionDelay' type='number' value='1' class="form-control" />
+                      <span class="input-group-addon" data-i18n="seconds">giây</span>
+                  </div>
+                  <div class="input-group btn-block">
+	                      <span class="input-group-addon" data-i18n="maxDelay">Giới hạn chờ tải</span>
+                      <input id='maxWait' type='number' value='20' class="form-control" />
+                      <span class="input-group-addon" data-i18n="seconds">giây</span>
+                  </div>
+             </form>
+              </div>
+
+              <div class="control-group control-export">
+              <button type="button" class="btn btn-success download-button  btn-block" id='csv'><span class="glyphicon glyphicon-download-alt"></span> CSV</button>
+              <button type="button" class="btn btn-success download-button  btn-block" id='xlsx'><span class="glyphicon glyphicon-download-alt"></span> XLSX</button>
+				  <button type="button" class="btn btn-success download-button  btn-block" id='copy'><span class="glyphicon glyphicon-copy"></span> <span data-i18n="copyAll">SAO CHÉP DATASET</span></button>
+	              <button type="button" class="btn btn-success btn-block d-none" id='editInsightTemplate'><span class="glyphicon glyphicon-edit"></span> <span data-i18n="editInsightTemplate">SỬA MẪU INSIGHT</span></button>
+	              <button type="button" class="btn btn-success btn-block d-none" id='createInsightTemplate'><span class="glyphicon glyphicon-wrench"></span> <span data-i18n="createInsightTemplate">TẠO MẪU INSIGHT</span></button>
+              <button type="button" class="btn btn-warning btn-block" id='resetColumns' data-i18n="resetColumns">Đặt lại trường dữ liệu</button>
+              </div>
+
+	              <div class="control-group control-meta">
+	              <div id="stats"></div>
+	              </div>
+
+              <div class="language-toggle" aria-label="Language">
+                  <button type="button" class="lang-option" data-lang="vi">VI</button>
+                  <span>|</span>
+                  <button type="button" class="lang-option" data-lang="en">EN</button>
+              </div>
+          </div>
+          <div class="col-xs-12" id="info">
+               <div class="alert alert-danger" id="error"></div>
+               <div class="alert alert-success" id="pleaseRate">
+	                   Nếu EcomPulse hữu ích cho workflow nghiên cứu thị trường của bạn, hãy ghi nhận để chúng tôi tiếp tục cải thiện:
+	                   <button type="button" class="btn btn-success download-button" id="rate">Đã hữu ích</button>
+                   <button type="button" class="btn btn-success download-button" id="rateLater">Để sau</button>
+               </div>
+               <div class="alert alert-warning" id="inputError"></div>
+               <div class="alert alert-warning" id="finished"></div>
+               <div class="alert alert-warning" id="previewLimit"></div>
+               <div class="alert alert-info" id="instructions"></div>
+          </div>
+          <div class="col-xs-12">
+              <div id="commentSummary" class="alert alert-info"></div>
+              <div id="analysisPanel"></div>
+	              <div id="datasetSection">
+	                  <div id="datasetTitle" data-i18n="rawData">Dataset review</div>
+	                  <div id="datasetScroll">
+	                      <div id="hot" class="hot handsontable htRowHeaders htColumnHeaders"></div>
+	                  </div>
+	              </div>
+          </div>
+      </div>
+      <script src="js/papaparse.min.js"></script>
+      <script src="js/jquery-3.1.1.min.js"></script>
+      <script src="js/FileSaver.js"></script>
+      <script src="js/bootstrap.min.js"></script>
+      <script src="js/handsontable.full.min.js"></script>
+
+      <script src="js/xlsx.full.min.js"></script>
+
+      <script src="popup.js" type="module"></script>
+  </body>
+
+</html>

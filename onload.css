@@ -1,0 +1,15 @@
+.ecompulse-source-selected {
+    border: 3px solid red !important;
+}
+
+.ecompulse-record-highlight {
+    background-color: rgba(225,227,107,.54) !important;
+}
+
+.ecompulse-target-hover {
+    background-color: rgba(159,238,155,.44) !important;
+}
+
+.ecompulse-pagination-target {
+    background-color: green !important;
+}

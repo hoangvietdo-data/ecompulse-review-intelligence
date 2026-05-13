@@ -1,0 +1,29 @@
+{
+   "action": {
+      "default_icon": "EcomPulse64.png"
+   },
+   "background": {
+      "service_worker": "background.js"
+   },
+   "content_scripts": [ {
+      "css": [ "onload.css" ],
+      "js": [ "js/jquery-3.1.1.min.js", "js/sha256.min.js", "onload.js" ],
+      "matches": [ "*://*/*" ]
+   } ],
+   "content_security_policy": {
+      "extension_pages": "script-src 'self'; object-src 'self'"
+   },
+   "description": "EcomPulse turns e-commerce product pages and reviews into structured market intelligence for review analytics, consumer insight, and digital marketing research.",
+   "icons": {
+      "128": "EcomPulse128.png",
+      "16": "EcomPulse16.png",
+      "32": "EcomPulse32.png",
+      "64": "EcomPulse64.png"
+   },
+   "incognito": "split",
+   "manifest_version": 3,
+   "name": "EcomPulse",
+   "permissions": [ "webRequest", "activeTab", "storage" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "1.1.2"
+}
